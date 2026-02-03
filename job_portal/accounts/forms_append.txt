@@ -1,0 +1,11 @@
+
+from .models import Profile
+
+class ProfileForm(forms.ModelForm):
+    class Meta:
+        model = Profile
+        fields = ['resume', 'bio']
+        widgets = {
+            'bio': forms.Textarea(attrs={'class': 'form-control', 'rows': 4}),
+            'resume': forms.FileInput(attrs={'class': 'form-control'}),
+        }

@@ -1,0 +1,39 @@
+{% extends 'core/base.html' %}
+
+{% block title %}My Profile - Job Portal{% endblock %}
+
+{% block content %}
+<div class="row justify-content-center">
+    <div class="col-md-8">
+        <div class="card p-4">
+            <h2 class="text-center mb-4 text-primary-red">My Profile</h2>
+            <form method="post" enctype="multipart/form-data">
+                {% csrf_token %}
+                <div class="mb-3">
+                    <label class="form-label">Username</label>
+                    <input type="text" class="form-control" value="{{ user.username }}" disabled>
+                </div>
+                {% for field in form %}
+                <div class="mb-3">
+                    <label class="form-label">{{ field.label }}</label>
+                    {{ field }}
+                    {% if field.errors %}
+                    <div class="text-danger small">
+                        {{ field.errors }}
+                    </div>
+                    {% endif %}
+                </div>
+                {% endfor %}
+                <button type="submit" class="btn btn-primary">Update Profile</button>
+            </form>
+
+            {% if user.profile.resume %}
+            <div class="mt-4 p-3 bg-light rounded">
+                <h5>Current Resume</h5>
+                <a href="{{ user.profile.resume.url }}" target="_blank" class="text-primary-red">View Resume</a>
+            </div>
+            {% endif %}
+        </div>
+    </div>
+</div>
+{% endblock %}

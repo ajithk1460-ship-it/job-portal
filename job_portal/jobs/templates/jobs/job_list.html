@@ -1,0 +1,52 @@
+{% extends 'core/base.html' %}
+
+{% block title %}Jobs - Job Portal{% endblock %}
+
+{% block content %}
+<div class="row mb-4">
+    <div class="col-md-8">
+        <h1 class="text-primary-red">Latest Jobs</h1>
+    </div>
+    <div class="col-md-4 text-end">
+        {% if user.is_authenticated and user.is_employer %}
+        <a href="{% url 'job_create' %}" class="btn btn-primary">Post a New Job</a>
+        {% endif %}
+    </div>
+</div>
+
+<div class="row">
+    {% for job in jobs %}
+    <div class="col-md-6 mb-4">
+        <div class="card h-100">
+            <div class="card-body">
+                <h5 class="card-title text-primary-red">{{ job.title }}</h5>
+                <h6 class="card-subtitle mb-2 text-muted">{{ job.company_name }} - {{ job.location }}</h6>
+                <p class="card-text">{{ job.description|truncatewords:20 }}</p>
+                <p class="card-text"><small class="text-muted">Salary: {{ job.salary|default:"Not specified" }}</small>
+                </p>
+                <div class="d-flex justify-content-between align-items-center">
+                    {% if user.is_authenticated and user.is_candidate %}
+                    <a href="#" class="btn btn-outline-danger btn-sm">Apply Now</a>
+                    {% endif %}
+
+                    {% if user == job.employer %}
+                    <div>
+                        <a href="{% url 'job_update' job.pk %}" class="btn btn-sm btn-outline-secondary">Edit</a>
+                        <a href="{% url 'job_delete' job.pk %}" class="btn btn-sm btn-outline-danger"
+                            onclick="return confirm('Are you sure?')">Delete</a>
+                    </div>
+                    {% endif %}
+                </div>
+            </div>
+            <div class="card-footer text-muted">
+                Posted on {{ job.created_at }}
+            </div>
+        </div>
+    </div>
+    {% empty %}
+    <div class="col-12">
+        <p class="text-center text-muted">No jobs available right now.</p>
+    </div>
+    {% endfor %}
+</div>
+{% endblock %}
